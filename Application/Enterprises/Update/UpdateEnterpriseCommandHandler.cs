@@ -32,6 +32,16 @@ internal sealed class UpdateEnterpriseCommandHandler : IRequestHandler<UpdateEnt
                 return new ApiResponseDto<object>(false, HttpStatusCode.NotFound, "No se encontro la empresa a actualizar", null);
             }
 
+            if (request.Nit != null)
+            {
+                var existingEnterprise = await _enterpriseRepository.GetByNitAsync((long)request.Nit);
+
+                if (existingEnterprise != null)
+                {
+                    return new ApiResponseDto<object>(true, HttpStatusCode.BadRequest, "Ya existe una empresa con el nit suministrado", null);
+                }
+            }
+
             enterprise.UpdateEnterprise(request.Name, request.Nit, request.Gln);
 
             _enterpriseRepository.Update(enterprise);

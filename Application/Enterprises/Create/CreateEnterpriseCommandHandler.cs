@@ -21,6 +21,16 @@ internal sealed class CreateEnterpriseCommandHandler : IRequestHandler<CreateEnt
     {
         try
         {
+            if(request.Nit != null)
+            {
+                var existingEnterprise = await _enterpriseRepository.GetByNitAsync((long)request.Nit);
+
+                if(existingEnterprise != null)
+                {
+                    return new ApiResponseDto<object>(true, HttpStatusCode.BadRequest, "Ya existe una empresa con el nit suministrado", null);
+                }
+            }
+
             var enterprise = new Enterprise(request.Name, request.Nit, request.Gln);
 
             _enterpriseRepository.Add(enterprise);
