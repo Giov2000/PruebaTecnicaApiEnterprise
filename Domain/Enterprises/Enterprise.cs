@@ -4,7 +4,7 @@ namespace Domain.Enterprises;
 
 public sealed class Enterprise : AggregateRoot
 {
-    public Enterprise(string name, long nit, long gln)
+    public Enterprise(string name, long? nit, long gln)
     {
         Name = name;
         Nit = nit;
@@ -18,6 +18,6 @@ public sealed class Enterprise : AggregateRoot
 
     public int Id { get; set; }
     public string Name { get; set; }
-    public long Nit { get; set; }
+    public long? Nit { get; set; }
     public long Gln { get; set;  }
 }
