@@ -1,4 +1,5 @@
 ﻿using Application.Data;
+using Domain.Codes;
 using Domain.Enterprises;
 using Domain.Primitives;
 using MediatR;
@@ -17,6 +18,7 @@ public class ApplicationDbContext : DbContext, IApplicationDbContext, IUnitOfWor
     }
 
     public DbSet<Enterprise> Enterprises { get; set; }
+    public DbSet<Code> Codes { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

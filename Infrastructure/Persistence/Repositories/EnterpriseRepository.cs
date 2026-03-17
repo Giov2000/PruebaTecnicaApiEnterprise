@@ -16,7 +16,9 @@ public class EnterpriseRepository : IEnterpriseRepository
 
     public async Task<List<Enterprise>> GetAll() => await _context.Enterprises.ToListAsync();
 
-    public async Task<Enterprise?> GetByIdAsync(int id) => await _context.Enterprises.SingleOrDefaultAsync(e => e.Id == id);
+    public async Task<Enterprise?> GetByIdAsync(int id) => await _context.Enterprises.Include(e => e.Codes).SingleOrDefaultAsync(e => e.Id == id);
+
+    public async Task<Enterprise?> GetByNitAsync(long nit) => await _context.Enterprises.Include(e => e.Codes).FirstOrDefaultAsync(e => e.Nit == nit);
 
     public void Update(Enterprise enterprise) => _context.Enterprises.Update(enterprise);
 }
